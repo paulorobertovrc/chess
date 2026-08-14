@@ -8,6 +8,7 @@ import { createPicker, toNDC } from './scene/picking'
 import { createEngine } from './rules/engine'
 import { createGame } from './game'
 import { createHud } from './ui/hud'
+import { createPromotionDialog } from './ui/promotion'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#app')
 if (!canvas) throw new Error('canvas #app não encontrado')
@@ -41,12 +42,17 @@ function refreshHud(): void {
 const rig = createCameraRig(app.camera, canvas)
 app.onFrame((dt) => rig.update(dt))
 
+const promotionContainer = document.querySelector<HTMLElement>('#promotion')
+if (!promotionContainer) throw new Error('container #promotion não encontrado')
+const promptPromotion = createPromotionDialog(promotionContainer)
+
 const game = createGame({
   engine,
   board,
   registry,
   onChange: refreshHud,
   onTurn: (color) => rig.faceSide(color),
+  promptPromotion,
 })
 
 refreshHud()

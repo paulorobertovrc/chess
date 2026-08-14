@@ -22,11 +22,30 @@
         font-variant-numeric: tabular-nums;
       }
       .hud-captured { min-height: 1.6rem; font-size: 1.35rem; line-height: 1.2; }
+      #promotion {
+        position: fixed; inset: 0; margin: auto;
+        width: max-content; height: max-content;
+        padding: 1rem 1.25rem; border-radius: .75rem;
+        background: rgba(20, 22, 26, .95); color: #e8e2d5;
+        font: 14px/1.4 system-ui, sans-serif; text-align: center;
+        box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .5);
+      }
+      #promotion[hidden] { display: none; }
+      .promotion-title { margin: 0 0 .6rem; }
+      .promotion-choices { display: flex; gap: .4rem; }
+      .promotion-choices button {
+        width: 3rem; height: 3rem; font-size: 2rem; cursor: pointer;
+        border: 1px solid #4a4f57; border-radius: .5rem;
+        background: #2b2f36; color: inherit;
+      }
+      .promotion-choices button:hover,
+      .promotion-choices button:focus-visible { background: #3b414a; }
     </style>
   </head>
   <body>
     <canvas id="app"></canvas>
     <aside id="hud"></aside>
+    <div id="promotion" hidden></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
