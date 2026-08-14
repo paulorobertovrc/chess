@@ -25,8 +25,8 @@ window.addEventListener('keydown', (e) => {
 })
 
 const probeMaterial = new THREE.MeshStandardMaterial({ color: 0xe8e2d5, roughness: 0.35 })
-const probeTypes = ['pawn', 'rook', 'bishop', 'queen', 'king'] as const
-const probeFiles = ['b', 'c', 'd', 'e', 'f']
+const probeTypes = ['pawn', 'rook', 'bishop', 'queen', 'king', 'knight'] as const
+const probeFiles = ['b', 'c', 'd', 'e', 'f', 'g']
 probeTypes.forEach((type, i) => {
   const mesh = new THREE.Mesh(buildPieceGeometry(type), probeMaterial)
   const at = squareToWorld(`${probeFiles[i]}4`)

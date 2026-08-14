@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js'
 import { latheFromProfile } from './lathe'
 import { PROFILES, PIECE_HEIGHTS, profileTop } from './profiles'
+import { buildKnightGeometry } from './knight'
 import type { PieceType } from '../../rules/types'
 
 /** Gira e posiciona uma geometria antes do merge. Muta e devolve a mesma instância. */
@@ -66,6 +67,8 @@ const DETAILS: Partial<Record<PieceType, () => THREE.BufferGeometry[]>> = {
 }
 
 export function buildPieceGeometry(type: PieceType): THREE.BufferGeometry {
+  if (type === 'knight') return buildKnightGeometry()
+
   const body = latheFromProfile(PROFILES[type])
   const details = DETAILS[type]?.() ?? []
   if (details.length === 0) return body
