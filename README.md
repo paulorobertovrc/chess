@@ -2,7 +2,7 @@
 
 Jogo de xadrez 3D no navegador, com peças no formato clássico Staunton **geradas por código** — sem nenhum modelo baixado — e uma animação de batalha a cada captura.
 
-> **Estado atual:** Fase 0 concluída — tabuleiro, peças e câmera. Ainda não há regras de jogo nem interação: isso é a Fase 1. Veja o [roteiro](#roteiro).
+> **Estado atual:** jogável. Partida completa hot-seat, com todas as regras do xadrez. As batalhas animadas — o coração do projeto — são a Fase 2. Veja o [roteiro](#roteiro).
 
 ## O conceito
 
@@ -69,7 +69,7 @@ Cada peça nasce dentro de um `Object3D` cujo **pivô fica na base**, não no ce
 | Render | [Three.js](https://threejs.org) |
 | Build / dev server | [Vite](https://vite.dev) |
 | Testes | [Vitest](https://vitest.dev), em ambiente Node — sem WebGL |
-| Regras de xadrez | [chess.js](https://github.com/jhlywa/chess.js) *(Fase 1)* |
+| Regras de xadrez | [chess.js](https://github.com/jhlywa/chess.js), atrás de interface própria |
 | Adversário | [Stockfish](https://stockfishchess.org) em WebAssembly, num Web Worker *(Fase 4)* |
 
 **Sem framework de UI.** As batalhas são imperativas e temporais — sequência, paralelo, pausa, *skip* — e um reconciliador declarativo atrapalharia mais do que ajudaria. A interface (relógio, lista de lances, promoção) é HTML/CSS sobre o canvas.
@@ -96,7 +96,7 @@ npm run dev        # servidor de desenvolvimento
 | `npm test` | suíte completa (Vitest) |
 | `npm run test:watch` | Vitest em modo *watch* |
 
-Enquanto a Fase 1 não chega, as teclas `w` e `b` giram a câmera para o lado das brancas e das pretas.
+Clique numa peça para acender os lances legais dela — verde para lance comum, vermelho para captura — e clique no destino para mover. Arrastar orbita a câmera sem selecionar nada. A câmera gira sozinha para o lado de quem joga.
 
 ## Estrutura
 
@@ -127,8 +127,8 @@ docs/superpowers/  spec de design e planos de implementação
 | Fase | Entrega | Estado |
 |---|---|---|
 | 0 | Tabuleiro, peças geradas por código, câmera | **concluída** |
-| 1 | Jogo completo *hot-seat*: regras, seleção, movimento | a seguir |
-| 2 | Batalhas genéricas por peça atacante, com seletor de intensidade | planejada |
+| 1 | Jogo completo *hot-seat*: regras, seleção, movimento | **concluída** |
+| 2 | Batalhas genéricas por peça atacante, com seletor de intensidade | a seguir |
 | 3 | Polimento: som, materiais, seleção/*hover* | planejada |
 | 4 | Adversário por IA (Stockfish WASM) | planejada |
 | 5 | Coreografias de batalha par a par | planejada |
@@ -138,7 +138,8 @@ O seletor de **intensidade** da Fase 2 — *cinematográfica* / *rápida* / *des
 ## Documentação de projeto
 
 - [Spec de design](docs/superpowers/specs/2026-08-14-xadrez-3d-batalhas-design.md) — decisões, alternativas descartadas e riscos.
-- [Plano da Fase 0](docs/superpowers/plans/2026-08-14-fase-0-tabuleiro-e-pecas.md) — implementação tarefa a tarefa.
+- [Plano da Fase 0](docs/superpowers/plans/2026-08-14-fase-0-tabuleiro-e-pecas.md) — tabuleiro, peças e câmera, tarefa a tarefa.
+- [Plano da Fase 1](docs/superpowers/plans/2026-08-14-fase-1-regras-e-interacao.md) — regras, seleção e movimento, tarefa a tarefa.
 
 ## Licença
 
