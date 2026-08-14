@@ -64,11 +64,15 @@ let downX = 0
 let downY = 0
 
 canvas.addEventListener('pointerdown', (event) => {
+  // Só o botão principal conta como início de clique; direito/meio orbitam ou nada fazem.
+  if (event.button !== 0) return
   downX = event.clientX
   downY = event.clientY
 })
 
 canvas.addEventListener('pointerup', (event) => {
+  if (event.button !== 0) return
+
   const arrastou = Math.hypot(event.clientX - downX, event.clientY - downY) > 5
   if (arrastou) return
 
