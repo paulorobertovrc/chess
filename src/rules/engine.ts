@@ -41,6 +41,11 @@ export interface GameEngine {
   legalTargets(from: Square): Square[]
   /** Se este lance obriga a escolher uma peça de promoção. */
   needsPromotion(from: Square, to: Square): boolean
+  /**
+   * Se este lance captura uma peça — inclui en passant, cuja casa de
+   * destino fica vazia na cena (a peça capturada está em outra casa).
+   */
+  isCapture(from: Square, to: Square): boolean
   /** Executa o lance e devolve o que aconteceu. Lança se for ilegal. */
   move(from: Square, to: Square, promotion?: PieceType): GameEvent[]
   fen(): string
@@ -131,6 +136,10 @@ export function createEngine(fen?: string): GameEngine {
     legalTargets: (from) => [...new Set(movesFrom(from).map((m) => m.to))],
     needsPromotion: (from, to) =>
       movesFrom(from).some((m) => m.to === to && m.isPromotion()),
+    // `Move.isCapture()` do chess.js só cobre captura comum — en passant
+    // sinaliza por uma flag própria (EP_CAPTURE), então checamos as duas.
+    isCapture: (from, to) =>
+      movesFrom(from).some((m) => m.to === to && (m.isCapture() || m.isEnPassant())),
     move(from, to, promotion) {
       const move = chess.move({
         from,

@@ -39,7 +39,7 @@ export function createGame(deps: GameDeps): Game {
     selected = square
     board.setHighlight(square, 'selected')
     for (const target of engine.legalTargets(square)) {
-      board.setHighlight(target, registry.at(target) ? 'capture' : 'move')
+      board.setHighlight(target, engine.isCapture(square, target) ? 'capture' : 'move')
     }
   }
 

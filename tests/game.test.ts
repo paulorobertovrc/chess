@@ -63,6 +63,36 @@ describe('seleção', () => {
     expect(registry.at('d5')).not.toBeNull()
   })
 
+  it('destaca o destino do en passant como captura, não como lance comum', async () => {
+    const comum = setup()
+    await comum.game.selectSquare('e2')
+    await comum.game.selectSquare('e4')
+    await comum.game.selectSquare('d7')
+    await comum.game.selectSquare('d5')
+    await comum.game.selectSquare('e4')
+    const corCaptura = emissive(comum.board, 'd5')
+    const corLanceComum = emissive(comum.board, 'e5')
+    expect(corCaptura).not.toBe(corLanceComum)
+
+    // 1.e4 a6 2.e5 d5 — o peão branco em e5 pode capturar en passant em d6;
+    // a casa de destino fica vazia, e é justamente o caso que o registro
+    // não sabe responder sozinho.
+    const enPassant = setup()
+    await enPassant.game.selectSquare('e2')
+    await enPassant.game.selectSquare('e4')
+    await enPassant.game.selectSquare('a7')
+    await enPassant.game.selectSquare('a6')
+    await enPassant.game.selectSquare('e4')
+    await enPassant.game.selectSquare('e5')
+    await enPassant.game.selectSquare('d7')
+    await enPassant.game.selectSquare('d5')
+    await enPassant.game.selectSquare('e5')
+
+    expect(enPassant.registry.at('d6')).toBeNull()
+    expect(emissive(enPassant.board, 'd6')).toBe(corCaptura)
+    expect(emissive(enPassant.board, 'd6')).not.toBe(corLanceComum)
+  })
+
   it('apaga os destaques ao clicar fora', async () => {
     const { game, board } = setup()
     await game.selectSquare('e2')

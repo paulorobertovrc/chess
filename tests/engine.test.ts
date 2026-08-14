@@ -65,3 +65,26 @@ describe('createEngine — consulta', () => {
     expect(engine.fen()).toContain(' b ')
   })
 })
+
+describe('createEngine — isCapture', () => {
+  it('reconhece uma captura comum', () => {
+    const engine = createEngine()
+    engine.move('e2', 'e4')
+    engine.move('d7', 'd5')
+    expect(engine.isCapture('e4', 'd5')).toBe(true)
+  })
+
+  it('reconhece en passant como captura mesmo com a casa de destino vazia', () => {
+    const engine = createEngine()
+    engine.move('e2', 'e4')
+    engine.move('a7', 'a6')
+    engine.move('e4', 'e5')
+    engine.move('d7', 'd5')
+    expect(engine.isCapture('e5', 'd6')).toBe(true)
+  })
+
+  it('devolve false para um lance quieto', () => {
+    const engine = createEngine()
+    expect(engine.isCapture('e2', 'e4')).toBe(false)
+  })
+})
