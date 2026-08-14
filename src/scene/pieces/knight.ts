@@ -1,13 +1,10 @@
 import * as THREE from 'three'
 import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js'
 import { latheFromProfile } from './lathe'
-import { PROFILES, profileTop } from './profiles'
+import { PROFILES, PIECE_HEIGHTS } from './profiles'
 
 /** Espessura da cabeça: o cavalo é achatado, como numa peça real. */
 const HEAD_THICKNESS = 0.15
-
-/** Encaixe da cabeça no pedestal — sobreposição que solda as duas partes. */
-const HEAD_OVERLAP = 0.02
 
 /**
  * Silhueta lateral da cabeça, no plano XY.
@@ -45,8 +42,17 @@ function knightHeadGeometry(): THREE.BufferGeometry {
   geometry.translate(0, 0, -HEAD_THICKNESS / 2)
   // Focinho de +X para −Z; a silhueta passa a ser vista de lado.
   geometry.rotateY(Math.PI / 2)
-  // Empilhar sobre o pedestal, com sobreposição para não deixar fresta.
-  geometry.translate(0, profileTop('knight') - HEAD_OVERLAP, 0)
+
+  // O bisel da extrusão expande a bounding box além dos pontos da silhueta
+  // (a silhueta sozinha chega a y=0.44, mas o bisel empurra o topo mais alto
+  // e a base ligeiramente abaixo de y=0). Por isso a translação vertical é
+  // derivada da bounding box real já transformada, não de um número fixo:
+  // isso faz o topo da peça montada cair exatamente em PIECE_HEIGHTS.knight
+  // e absorve o bisel automaticamente, inclusive se a silhueta mudar depois.
+  geometry.computeBoundingBox()
+  const box = geometry.boundingBox
+  if (!box) throw new Error('sem bounding box para a cabeça do cavalo')
+  geometry.translate(0, PIECE_HEIGHTS.knight - box.max.y, 0)
   return geometry
 }
 

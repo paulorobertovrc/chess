@@ -65,7 +65,7 @@ describe('buildPieceGeometry', () => {
   })
 
   it('mantém todas as peças de revolução dentro do raio máximo', () => {
-    for (const type of ['pawn', 'rook', 'bishop', 'queen', 'king'] as const) {
+    for (const type of ['pawn', 'knight', 'rook', 'bishop', 'queen', 'king'] as const) {
       const box = bounds(buildPieceGeometry(type))
       const radius = Math.max(box.max.x, box.max.z, -box.min.x, -box.min.z)
       expect(radius, type).toBeLessThanOrEqual(0.4 + 1e-6)
@@ -73,7 +73,7 @@ describe('buildPieceGeometry', () => {
   })
 
   it('assenta toda peça com a base em y=0', () => {
-    for (const type of ['pawn', 'rook', 'bishop', 'queen', 'king'] as const) {
+    for (const type of ['pawn', 'knight', 'rook', 'bishop', 'queen', 'king'] as const) {
       const box = bounds(buildPieceGeometry(type))
       expect(box.min.y, type).toBeCloseTo(0, 3)
     }

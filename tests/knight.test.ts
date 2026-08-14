@@ -16,11 +16,9 @@ describe('cavalo', () => {
     expect(bounds(buildKnightGeometry()).min.y).toBeCloseTo(0, 3)
   })
 
-  it('fica entre a torre e o bispo em altura', () => {
-    // O bisel da extrusão acrescenta alguns milésimos; a faixa é a restrição real.
+  it('respeita PIECE_HEIGHTS.knight', () => {
     const box = bounds(buildKnightGeometry())
-    expect(box.max.y).toBeGreaterThan(PIECE_HEIGHTS.rook)
-    expect(box.max.y).toBeLessThan(PIECE_HEIGHTS.bishop)
+    expect(box.max.y).toBeCloseTo(PIECE_HEIGHTS.knight, 2)
   })
 
   it('cabe na casa', () => {
