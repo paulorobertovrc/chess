@@ -26,6 +26,27 @@ describe('INITIAL_POSITION', () => {
     expect(at('d8')).toMatchObject({ type: 'queen', color: 'black' })
   })
 
+  it('põe a fileira de trás na ordem clássica: T C B D R B C T', () => {
+    const order: Array<{ type: string; square: string }> = [
+      { square: 'a1', type: 'rook' },
+      { square: 'b1', type: 'knight' },
+      { square: 'c1', type: 'bishop' },
+      { square: 'd1', type: 'queen' },
+      { square: 'e1', type: 'king' },
+      { square: 'f1', type: 'bishop' },
+      { square: 'g1', type: 'knight' },
+      { square: 'h1', type: 'rook' },
+    ]
+    const at = (square: string) => INITIAL_POSITION.find((p) => p.square === square)
+    for (const { square, type } of order) {
+      expect(at(square), `white ${square}`).toMatchObject({ type, color: 'white' })
+    }
+    for (const { square, type } of order) {
+      const blackSquare = `${square[0]}8`
+      expect(at(blackSquare), `black ${blackSquare}`).toMatchObject({ type, color: 'black' })
+    }
+  })
+
   it('dá a cada lado 2 torres, 2 cavalos e 2 bispos', () => {
     for (const color of ['white', 'black'] as const) {
       for (const type of ['rook', 'knight', 'bishop'] as const) {
