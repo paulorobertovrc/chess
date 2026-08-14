@@ -36,11 +36,15 @@ describe('eventos de lance', () => {
 
     const events = engine.move('e5', 'd6')
     expect(events).toHaveLength(1)
-    expect(events[0]).toMatchObject({
+    expect(events[0]).toEqual({
       kind: 'captured',
+      attacker: 'pawn',
+      attackerColor: 'white',
+      defender: 'pawn',
+      defenderColor: 'black',
+      from: 'e5',
       to: 'd6',
       capturedAt: 'd5',
-      defender: 'pawn',
     })
   })
 
