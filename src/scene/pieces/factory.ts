@@ -79,7 +79,10 @@ export function createPieceFactory(): PieceFactory {
     mesh.receiveShadow = true
     root.add(mesh)
 
-    return { root, type, color, square }
+    const piece: PieceObject = { root, type, color, square }
+    // O raycast acerta o mesh filho; é por aqui que ele volta à peça.
+    root.userData.piece = piece
+    return piece
   }
 
   function createInitialPosition(): { group: THREE.Group; pieces: PieceObject[] } {

@@ -492,7 +492,9 @@ describe('eventos de lance', () => {
   })
 
   it('emite `moved` seguido de `promoted` na promoção', () => {
-    const engine = createEngine('7k/P7/8/8/8/8/8/7K w - - 0 1')
+    // Rei preto em h5, fora do alcance da dama em a8: a promoção não dá xeque,
+    // então a lista de eventos tem exatamente dois elementos.
+    const engine = createEngine('8/P7/8/7k/8/8/8/K7 w - - 0 1')
     expect(engine.move('a7', 'a8', 'queen')).toEqual([
       { kind: 'moved', piece: 'pawn', color: 'white', from: 'a7', to: 'a8' },
       { kind: 'promoted', color: 'white', square: 'a8', to: 'queen' },
@@ -500,7 +502,7 @@ describe('eventos de lance', () => {
   })
 
   it('promove para a peça escolhida, não sempre para dama', () => {
-    const engine = createEngine('7k/P7/8/8/8/8/8/7K w - - 0 1')
+    const engine = createEngine('8/P7/8/7k/8/8/8/K7 w - - 0 1')
     const events = engine.move('a7', 'a8', 'knight')
     expect(events).toContainEqual({
       kind: 'promoted',
@@ -1487,7 +1489,7 @@ describe('execução do lance', () => {
     expect(registry.placement()).toHaveLength(31)
   })
 
-  it('ignora destino ilegal sem perder a seleção', async () => {
+  it('ignora destino ilegal e limpa a seleção', async () => {
     const { game, engine } = setup()
     await game.selectSquare('e2')
     await game.selectSquare('e5')

@@ -7,10 +7,47 @@
     <style>
       html, body { margin: 0; height: 100%; background: #1a1d21; overflow: hidden; }
       #app { display: block; width: 100vw; height: 100vh; }
+      #hud {
+        position: fixed; top: 0; right: 0; width: 15rem; height: 100vh;
+        box-sizing: border-box; padding: 1rem;
+        display: flex; flex-direction: column; gap: .75rem;
+        background: rgba(20, 22, 26, .82);
+        color: #e8e2d5;
+        font: 14px/1.5 system-ui, sans-serif;
+        backdrop-filter: blur(6px);
+      }
+      .hud-status { font-weight: 600; font-size: 1rem; }
+      #hud.hud-fatal { border-left: 3px solid #d64545; }
+      #hud.hud-fatal .hud-status { color: #ff8a8a; }
+      .hud-moves {
+        flex: 1; overflow-y: auto; margin: 0; padding-left: 1.75rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .hud-captured { min-height: 1.6rem; font-size: 1.35rem; line-height: 1.2; }
+      #promotion {
+        position: fixed; inset: 0; margin: auto;
+        width: max-content; height: max-content;
+        padding: 1rem 1.25rem; border-radius: .75rem;
+        background: rgba(20, 22, 26, .95); color: #e8e2d5;
+        font: 14px/1.4 system-ui, sans-serif; text-align: center;
+        box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .5);
+      }
+      #promotion[hidden] { display: none; }
+      .promotion-title { margin: 0 0 .6rem; }
+      .promotion-choices { display: flex; gap: .4rem; }
+      .promotion-choices button {
+        width: 3rem; height: 3rem; font-size: 2rem; cursor: pointer;
+        border: 1px solid #4a4f57; border-radius: .5rem;
+        background: #2b2f36; color: inherit;
+      }
+      .promotion-choices button:hover,
+      .promotion-choices button:focus-visible { background: #3b414a; }
     </style>
   </head>
   <body>
     <canvas id="app"></canvas>
+    <aside id="hud"></aside>
+    <div id="promotion" hidden></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
