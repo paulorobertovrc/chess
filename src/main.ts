@@ -25,10 +25,14 @@ window.addEventListener('keydown', (e) => {
 })
 
 const probeMaterial = new THREE.MeshStandardMaterial({ color: 0xe8e2d5, roughness: 0.35 })
-const probe = new THREE.Mesh(buildPieceGeometry('pawn'), probeMaterial)
-const probeAt = squareToWorld('e4')
-probe.position.set(probeAt.x, 0, probeAt.z)
-probe.castShadow = true
-app.scene.add(probe)
+const probeTypes = ['pawn', 'rook', 'bishop', 'queen', 'king'] as const
+const probeFiles = ['b', 'c', 'd', 'e', 'f']
+probeTypes.forEach((type, i) => {
+  const mesh = new THREE.Mesh(buildPieceGeometry(type), probeMaterial)
+  const at = squareToWorld(`${probeFiles[i]}4`)
+  mesh.position.set(at.x, 0, at.z)
+  mesh.castShadow = true
+  app.scene.add(mesh)
+})
 
 app.start()
