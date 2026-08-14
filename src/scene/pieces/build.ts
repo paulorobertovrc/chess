@@ -42,7 +42,7 @@ function rookCrenellations(): THREE.BufferGeometry[] {
 
 /** Coroa de 8 pontas mais o orbe central. */
 function queenCrown(): THREE.BufferGeometry[] {
-  const spikeHeight = 0.09
+  const spikeHeight = PIECE_HEIGHTS.queen - profileTop('queen')
   const centerY = PIECE_HEIGHTS.queen - spikeHeight / 2
   const spikes = ring(8, 0.115, centerY, () => new THREE.ConeGeometry(0.032, spikeHeight, 10))
   const orb = new THREE.SphereGeometry(0.05, 16, 12)
