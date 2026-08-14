@@ -7,6 +7,7 @@ import { createRegistry } from './scene/pieces/registry'
 import { createPicker, toNDC } from './scene/picking'
 import { createEngine } from './rules/engine'
 import { createGame } from './game'
+import { createHud } from './ui/hud'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#app')
 if (!canvas) throw new Error('canvas #app não encontrado')
@@ -24,6 +25,19 @@ app.scene.add(pieceGroup)
 const registry = createRegistry(pieces, pieceGroup, factory)
 const engine = createEngine()
 
+const hudContainer = document.querySelector<HTMLElement>('#hud')
+if (!hudContainer) throw new Error('container #hud não encontrado')
+const hud = createHud(hudContainer)
+
+function refreshHud(): void {
+  hud.update({
+    turn: engine.turn(),
+    status: engine.status(),
+    history: engine.history(),
+    placement: registry.placement(),
+  })
+}
+
 const rig = createCameraRig(app.camera, canvas)
 app.onFrame((dt) => rig.update(dt))
 
@@ -31,8 +45,11 @@ const game = createGame({
   engine,
   board,
   registry,
+  onChange: refreshHud,
   onTurn: (color) => rig.faceSide(color),
 })
+
+refreshHud()
 
 const picker = createPicker(app.camera, board, registry, pieceGroup)
 
