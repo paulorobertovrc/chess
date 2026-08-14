@@ -138,6 +138,7 @@ O seletor de **intensidade** da Fase 2 — *cinematográfica* / *rápida* / *des
 ## Documentação de projeto
 
 - [Spec de design](docs/superpowers/specs/2026-08-14-xadrez-3d-batalhas-design.md) — decisões, alternativas descartadas e riscos.
+- [Condições de entrada da Fase 2](docs/superpowers/specs/2026-08-14-fase-2-condicoes-de-entrada.md) — o que o desenho das batalhas encontra pela frente, e a dívida técnica em aberto.
 - [Plano da Fase 0](docs/superpowers/plans/2026-08-14-fase-0-tabuleiro-e-pecas.md) — tabuleiro, peças e câmera, tarefa a tarefa.
 - [Plano da Fase 1](docs/superpowers/plans/2026-08-14-fase-1-regras-e-interacao.md) — regras, seleção e movimento, tarefa a tarefa.
 
