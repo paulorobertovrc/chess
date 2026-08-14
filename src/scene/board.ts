@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { ALL_SQUARES, isSquare, squareToWorld } from './coords'
+import { squareToWorld } from './coords'
+import { ALL_SQUARES, isSquare } from '../rules/squares'
 import type { Square } from '../rules/types'
 
 export type HighlightKind = 'selected' | 'move' | 'capture'

@@ -1,17 +1,14 @@
-import { FILES, RANKS, type File, type Square } from '../rules/types'
+import { FILES, type File, type Square } from '../rules/types'
+// ALL_SQUARES e isSquare são álgebra pura de casas — pertencem ao domínio
+// (src/rules/), não à cena. Reexportados aqui só para não quebrar quem
+// ainda importa de scene/coords; consumidores novos devem importar direto
+// de rules/squares.
+import { ALL_SQUARES, isSquare } from '../rules/squares'
+
+export { ALL_SQUARES, isSquare }
 
 /** Metade do lado do tabuleiro, em unidades de mundo (1 casa = 1 unidade). */
 const HALF = 4
-
-export const ALL_SQUARES: readonly Square[] = RANKS.flatMap((rank) =>
-  FILES.map((file) => `${file}${rank}`),
-)
-
-const SQUARE_SET = new Set(ALL_SQUARES)
-
-export function isSquare(v: string): boolean {
-  return SQUARE_SET.has(v)
-}
 
 export function squareToWorld(square: Square): { x: number; z: number } {
   if (!isSquare(square)) throw new Error(`casa inválida: ${square}`)

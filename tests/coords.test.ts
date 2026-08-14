@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { squareToWorld, worldToSquare, ALL_SQUARES, isSquare } from '../src/scene/coords'
+import { squareToWorld, worldToSquare } from '../src/scene/coords'
+import { ALL_SQUARES, isSquare } from '../src/rules/squares'
 
 describe('coords', () => {
   it('põe a1 no canto próximo das brancas e h8 no oposto', () => {

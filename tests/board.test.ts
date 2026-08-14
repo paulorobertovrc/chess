@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import * as THREE from 'three'
 import { createBoard } from '../src/scene/board'
-import { squareToWorld, ALL_SQUARES } from '../src/scene/coords'
+import { squareToWorld } from '../src/scene/coords'
+import { ALL_SQUARES } from '../src/rules/squares'
 
 function materialOf(mesh: THREE.Mesh): THREE.MeshStandardMaterial {
   return mesh.material as THREE.MeshStandardMaterial
