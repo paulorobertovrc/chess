@@ -1487,7 +1487,7 @@ describe('execução do lance', () => {
     expect(registry.placement()).toHaveLength(31)
   })
 
-  it('ignora destino ilegal sem perder a seleção', async () => {
+  it('ignora destino ilegal e limpa a seleção', async () => {
     const { game, engine } = setup()
     await game.selectSquare('e2')
     await game.selectSquare('e5')
