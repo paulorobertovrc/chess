@@ -2,7 +2,7 @@
 
 Jogo de xadrez 3D no navegador, com peças no formato clássico Staunton **geradas por código** — sem nenhum modelo baixado — e uma animação de batalha a cada captura.
 
-> **Estado atual:** Fase 0 concluída (tabuleiro, peças e câmera) na branch `fase-0-tabuleiro-e-pecas`. Ainda não há regras de jogo nem interação: isso é a Fase 1. Veja o [roteiro](#roteiro).
+> **Estado atual:** Fase 0 concluída — tabuleiro, peças e câmera. Ainda não há regras de jogo nem interação: isso é a Fase 1. Veja o [roteiro](#roteiro).
 
 ## O conceito
 
