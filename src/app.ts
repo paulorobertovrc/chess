@@ -26,10 +26,22 @@ export function createApp(canvas: HTMLCanvasElement): App {
   const callbacks: Array<(dt: number) => void> = []
   const clock = new THREE.Clock()
 
+  // Comparar contra as últimas dimensões CSS observadas, não contra o
+  // drawing buffer: o Three.js define canvas.width = clientWidth * pixelRatio,
+  // então comparar com clientWidth seria sempre diferente sob devicePixelRatio > 1
+  // e reconstruiria o buffer WebGL a cada frame.
+  let lastWidth = 0
+  let lastHeight = 0
+
   function resize(): void {
     const w = canvas.clientWidth
     const h = canvas.clientHeight
-    if (canvas.width !== w || canvas.height !== h) {
+    // Aba oculta ou canvas ainda sem layout: w/h podem ser 0, o que geraria
+    // aspect = NaN.
+    if (w === 0 || h === 0) return
+    if (w !== lastWidth || h !== lastHeight) {
+      lastWidth = w
+      lastHeight = h
       renderer.setSize(w, h, false)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
