@@ -77,7 +77,13 @@ canvas.addEventListener('pointerup', (event) => {
   if (arrastou) return
 
   const ndc = toNDC(event.clientX, event.clientY, canvas.getBoundingClientRect())
-  void game.selectSquare(picker.pickNDC(ndc.x, ndc.y))
+  game.selectSquare(picker.pickNDC(ndc.x, ndc.y)).catch((err: unknown) => {
+    // Falha de reconcile: o motor já aplicou o lance, mas a cena divergiu.
+    // Falhar alto de verdade exige que alguém escute — sem isto vira uma
+    // rejeição não tratada que ninguém vê.
+    console.error(err)
+    hud.showFatal('Erro: a cena divergiu do motor — recarregue a página')
+  })
 })
 
 app.start()

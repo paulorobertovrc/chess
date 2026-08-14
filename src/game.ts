@@ -21,6 +21,8 @@ export interface Game {
   selectSquare(square: Square | null): Promise<void>
   selected(): Square | null
   isBusy(): boolean
+  /** Verdadeiro depois de uma falha de reconcile — o jogo trava de propósito. */
+  isFatal(): boolean
 }
 
 export function createGame(deps: GameDeps): Game {
@@ -28,6 +30,9 @@ export function createGame(deps: GameDeps): Game {
 
   let selected: Square | null = null
   let busy = false
+  // Uma vez true, nunca volta a false: continuar jogando sobre uma cena que
+  // já divergiu do motor é pior do que parar.
+  let fatal = false
 
   function clearSelection(): void {
     selected = null
@@ -50,9 +55,14 @@ export function createGame(deps: GameDeps): Game {
     }
 
     applyEvents(engine.move(from, to, promotion), registry)
-    // Trava barata: se cena e motor divergirem, quebra aqui e não três
-    // lances adiante, quando a causa já for irrecuperável.
-    reconcile(registry, engine.fen())
+    try {
+      // Trava barata: se cena e motor divergirem, quebra aqui e não três
+      // lances adiante, quando a causa já for irrecuperável.
+      reconcile(registry, engine.fen())
+    } catch (err) {
+      fatal = true
+      throw err
+    }
 
     clearSelection()
     onChange?.()
@@ -62,8 +72,11 @@ export function createGame(deps: GameDeps): Game {
   return {
     selected: () => selected,
     isBusy: () => busy,
+    isFatal: () => fatal,
 
     async selectSquare(square) {
+      // Estado fatal: o motor e a cena já divergiram, não há lance seguro.
+      if (fatal) return
       // A trava existe para a Fase 2, quando o lance passa a durar segundos.
       if (busy || engine.isGameOver()) return
 

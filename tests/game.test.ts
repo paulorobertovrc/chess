@@ -219,3 +219,41 @@ describe('promoção', () => {
     expect(prompt).not.toHaveBeenCalled()
   })
 })
+
+// Provoca a divergência por fora do controlador: remove do registro uma
+// peça que o motor ainda considera viva, para que `reconcile` lance dentro
+// de `execute()`.
+describe('estado fatal', () => {
+  it('marca isFatal depois de uma falha de reconcile', async () => {
+    const { game, registry } = setup()
+    registry.remove('d7')
+
+    await game.selectSquare('e2')
+    expect(game.isFatal()).toBe(false)
+
+    await expect(game.selectSquare('e4')).rejects.toThrow(/divergiu/)
+    expect(game.isFatal()).toBe(true)
+  })
+
+  it('depois da falha, selectSquare não seleciona nem executa mais nada', async () => {
+    const { game, registry, engine } = setup()
+    registry.remove('d7')
+
+    await game.selectSquare('e2')
+    await expect(game.selectSquare('e4')).rejects.toThrow()
+    expect(game.isFatal()).toBe(true)
+
+    const selecaoAntes = game.selected()
+    const turnoAntes = engine.turn()
+    const placementAntes = registry.placement()
+
+    // Tenta selecionar outra peça branca e depois um destino: nada disso
+    // pode ter efeito com o jogo travado.
+    await game.selectSquare('d2')
+    await game.selectSquare('d4')
+
+    expect(game.selected()).toBe(selecaoAntes)
+    expect(engine.turn()).toBe(turnoAntes)
+    expect(registry.placement()).toEqual(placementAntes)
+  })
+})

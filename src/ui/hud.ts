@@ -14,7 +14,13 @@ const SIMBOLO: Record<Color, Record<PieceType, string>> = {
   black: { king: '♚', queen: '♛', rook: '♜', bishop: '♝', knight: '♞', pawn: '♟' },
 }
 
-export function createHud(container: HTMLElement): { update(state: HudState): void } {
+export interface Hud {
+  update(state: HudState): void
+  /** Substitui o status por uma mensagem de erro visível e trava o painel. */
+  showFatal(message: string): void
+}
+
+export function createHud(container: HTMLElement): Hud {
   container.innerHTML = `
     <div class="hud-status"></div>
     <div class="hud-captured" data-side="black"></div>
@@ -46,6 +52,11 @@ export function createHud(container: HTMLElement): { update(state: HudState): vo
       // As peças brancas capturadas são troféu das pretas, e vice-versa.
       capturedWhite.textContent = captured.white.map((t) => SIMBOLO.white[t]).join('')
       capturedBlack.textContent = captured.black.map((t) => SIMBOLO.black[t]).join('')
+    },
+
+    showFatal(message) {
+      status.textContent = message
+      container.classList.add('hud-fatal')
     },
   }
 }
