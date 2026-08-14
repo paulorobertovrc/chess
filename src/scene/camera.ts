@@ -50,6 +50,10 @@ export function createCameraRig(
     flipFrom = controls.getAzimuthalAngle()
     flipTo = shortestAngleTo(flipFrom, SIDE_AZIMUTH[color])
     flipElapsed = 0
+    // Enquanto o giro anima, update() escreve camera.position a cada frame;
+    // deixar o rotate ligado faria o arrasto do mouse ser descartado sem
+    // aviso a cada frame. Desligar aqui e religar ao terminar o giro.
+    controls.enableRotate = false
   }
 
   function update(dt: number): void {
@@ -66,6 +70,7 @@ export function createCameraRig(
         controls.target.y + radius * Math.cos(polar),
         controls.target.z + radius * Math.sin(polar) * Math.cos(azimuth),
       )
+      if (flipElapsed >= FLIP_DURATION) controls.enableRotate = true
     }
     controls.update()
   }
