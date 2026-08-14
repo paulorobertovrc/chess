@@ -442,7 +442,8 @@ describe('board', () => {
     const h8 = materialOf(board.squareMesh('h8')).color.getHex()
     expect(a1).not.toBe(b1)
     expect(b1).toBe(a2)
-    expect(h8).toBe(b1)
+    // a1 e h8 estão na mesma diagonal: mesma cor.
+    expect(h8).toBe(a1)
   })
 
   it('dá material próprio a cada casa, para destacar uma sem afetar as outras', () => {
@@ -1825,7 +1826,7 @@ export function createPieceFactory(): PieceFactory {
 - [ ] **Step 4: Rodar e ver passar**
 
 Run: `npx vitest run tests/factory.test.ts`
-Esperado: PASS, 9 testes.
+Esperado: PASS, 10 testes.
 
 - [ ] **Step 5: Montar a cena final em `src/main.ts`**
 
